@@ -234,6 +234,7 @@
     <ClInclude Include="OpenXinputWrapper.h" />
     <ClInclude Include="PipeCommunication.h" />
     <ClInclude Include="pipeinclude\pipeinclude.h" />
+    <ClInclude Include="PointerMessageTranslator.h" />
     <ClInclude Include="RawInput.h" />
     <ClInclude Include="RawInputFilter.h" />
     <ClInclude Include="RegisterRawInputHook.h" />

@@ -135,6 +135,7 @@ int main()
 			EnableMessageFilter(instanceHandle, WindowActivateAppFilterID);
 			EnableMessageFilter(instanceHandle, MouseWheelFilterID);
 			EnableMessageFilter(instanceHandle, MouseButtonFilterID);
+			EnableMessageFilter(instanceHandle, PointerMessageTranslatorID);
 
 			SetupMessagesToSend(instanceHandle);
 

@@ -118,11 +118,45 @@ void SearchAndSendInput(int X, int Y, int msg, WPARAM wparam, LPARAM lparam)
 
 	LPARAM lp = MAKELPARAM(ptChild.x, ptChild.y);
 	PostMessageW(bestHwnd, msg, wparam, lp);
+
 	ChildselectedHwnd = bestHwnd;
 }
 
+void Mousemessagesender(HWND window, int msg, WPARAM wparam, LPARAM lparam)
+{
+	PostMessageW((HWND)HwndSelector::GetSelectedHwnd(), msg, wparam, lparam);
+	if (RawInput::MessageAllWindows)
+		SearchAndSendInput(FakeMouseKeyboard::GetMouseState().x, FakeMouseKeyboard::GetMouseState().y, msg, wparam, lparam);
+	if (SetWindowsHookHook::Messagehooked && SetWindowsHookHook::gameshookcallMessage != nullptr)
+		SetWindowsHookHook::FireFakeGetMessage(msg, wparam, lparam);
+	if (MessageFilterHook::IsPointerTranslateEnabled())
+	{
+		if (msg == WM_MOUSEMOVE) /// ||  || msg == WM_LBUTTONUP || msg == WM_RBUTTONDOWN || msg == WM_RBUTTONUP
+			msg = InputMsgTranslator::WM_MOUSEMOVEtoP;
+		if ( msg == WM_LBUTTONDOWN) /// ||  || msg == WM_LBUTTONUP || msg == WM_RBUTTONDOWN || msg == WM_RBUTTONUP
+			msg = InputMsgTranslator::WM_LBUTTONDOWNtoP;
+		if (msg == WM_LBUTTONUP) /// ||  || msg == WM_LBUTTONUP || msg == WM_RBUTTONDOWN || msg == WM_RBUTTONUP
+			msg = InputMsgTranslator::WM_LBUTTONUPtoP;
+		if (msg == WM_RBUTTONDOWN) /// ||  || msg == WM_LBUTTONUP || msg == WM_RBUTTONDOWN || msg == WM_RBUTTONUP
+			msg = InputMsgTranslator::WM_RBUTTONDOWNtoP;
+		if (msg == WM_RBUTTONUP) /// ||  || msg == WM_LBUTTONUP || msg == WM_RBUTTONDOWN || msg == WM_RBUTTONUP
+			msg = InputMsgTranslator::WM_RBUTTONUPtoP;
+		if (msg == WM_MBUTTONDOWN) /// ||  || msg == WM_LBUTTONUP || msg == WM_RBUTTONDOWN || msg == WM_RBUTTONUP
+			msg = InputMsgTranslator::WM_MBUTTONDOWNtoP;
+		if (msg == WM_MBUTTONUP) /// ||  || msg == WM_LBUTTONUP || msg == WM_RBUTTONDOWN || msg == WM_RBUTTONUP
+			msg = InputMsgTranslator::WM_MBUTTONUPtoP;
+		if (msg == WM_XBUTTONUP) /// ||  || msg == WM_LBUTTONUP || msg == WM_RBUTTONDOWN || msg == WM_RBUTTONUP
+			msg = InputMsgTranslator::WM_XBUTTONUPtoP;
+		if (msg == WM_XBUTTONDOWN) /// ||  || msg == WM_LBUTTONUP || msg == WM_RBUTTONDOWN || msg == WM_RBUTTONUP
+			msg = InputMsgTranslator::WM_XBUTTONDOWNtoP;
+		if (msg == WM_MOUSEWHEEL) /// ||  || msg == WM_LBUTTONUP || msg == WM_RBUTTONDOWN || msg == WM_RBUTTONUP
+			msg = InputMsgTranslator::WM_MOUSEWHEELtoP;
+		if (msg != WM_MOUSEMOVE)
+			PostMessageW((HWND)HwndSelector::GetSelectedHwnd(), msg, wparam, lparam);
+	}
+}
 
-void RawInput::SendInputMessages(const RAWMOUSE& data)
+void RawInput::SendInputMessages(const RAWMOUSE& data) //almost. Mousemessagesender is the end
 {
 	// This is used a lot in sending messages
 	const unsigned int mouseMkFlags = FakeMouseKeyboard::GetMouseMkFlags();
@@ -196,51 +230,27 @@ void RawInput::SendInputMessages(const RAWMOUSE& data)
 	{
 		if ((data.usButtonFlags & RI_MOUSE_LEFT_BUTTON_DOWN) != 0)
 		{
-			PostMessageW((HWND)HwndSelector::GetSelectedHwnd(), WM_LBUTTONDOWN, mouseMkFlags | MouseButtonFilter::signature, mousePointLparam);
-			if (RawInput::MessageAllWindows)
-				SearchAndSendInput(FakeMouseKeyboard::GetMouseState().x, FakeMouseKeyboard::GetMouseState().y, WM_LBUTTONDOWN, mouseMkFlags | MouseButtonFilter::signature, mousePointLparam);
-			if (SetWindowsHookHook::Messagehooked && SetWindowsHookHook::gameshookcallMessage != nullptr)
-				SetWindowsHookHook::FireFakeGetMessage(WM_LBUTTONDOWN, mouseMkFlags, mousePointLparam);
+			Mousemessagesender((HWND)HwndSelector::GetSelectedHwnd(), WM_LBUTTONDOWN, mouseMkFlags | MouseButtonFilter::signature, mousePointLparam);
 		}
 		if ((data.usButtonFlags & RI_MOUSE_LEFT_BUTTON_UP) != 0)
 		{
-			PostMessageW((HWND)HwndSelector::GetSelectedHwnd(), WM_LBUTTONUP, mouseMkFlags | MouseButtonFilter::signature, mousePointLparam);
-			if (RawInput::MessageAllWindows)
-				SearchAndSendInput(FakeMouseKeyboard::GetMouseState().x, FakeMouseKeyboard::GetMouseState().y, WM_LBUTTONUP, mouseMkFlags | MouseButtonFilter::signature, mousePointLparam);
-			if (SetWindowsHookHook::Messagehooked && SetWindowsHookHook::gameshookcallMessage != nullptr)
-				SetWindowsHookHook::FireFakeGetMessage(WM_LBUTTONUP, mouseMkFlags, mousePointLparam);
+			Mousemessagesender((HWND)HwndSelector::GetSelectedHwnd(), WM_LBUTTONUP, mouseMkFlags | MouseButtonFilter::signature, mousePointLparam);
 		}
 		if ((data.usButtonFlags & RI_MOUSE_MIDDLE_BUTTON_DOWN) != 0)
 		{
-			PostMessageW((HWND)HwndSelector::GetSelectedHwnd(), WM_MBUTTONDOWN, mouseMkFlags | MouseButtonFilter::signature, mousePointLparam);
-			if (RawInput::MessageAllWindows)
-				SearchAndSendInput(FakeMouseKeyboard::GetMouseState().x, FakeMouseKeyboard::GetMouseState().y, WM_MBUTTONDOWN, mouseMkFlags | MouseButtonFilter::signature, mousePointLparam);
-			if (SetWindowsHookHook::Messagehooked && SetWindowsHookHook::gameshookcallMessage != nullptr)
-				SetWindowsHookHook::FireFakeGetMessage(WM_MBUTTONDOWN, mouseMkFlags, mousePointLparam);
+			Mousemessagesender((HWND)HwndSelector::GetSelectedHwnd(), WM_MBUTTONDOWN, mouseMkFlags | MouseButtonFilter::signature, mousePointLparam);
 		}
 		if ((data.usButtonFlags & RI_MOUSE_MIDDLE_BUTTON_UP) != 0)
 		{
-			PostMessageW((HWND)HwndSelector::GetSelectedHwnd(), WM_MBUTTONUP, mouseMkFlags | MouseButtonFilter::signature, mousePointLparam);
-			if (RawInput::MessageAllWindows)
-				SearchAndSendInput(FakeMouseKeyboard::GetMouseState().x, FakeMouseKeyboard::GetMouseState().y, WM_MBUTTONUP, mouseMkFlags | MouseButtonFilter::signature, mousePointLparam);
-			if (SetWindowsHookHook::Messagehooked && SetWindowsHookHook::gameshookcallMessage != nullptr)
-				SetWindowsHookHook::FireFakeGetMessage(WM_MBUTTONUP, mouseMkFlags, mousePointLparam);
+			Mousemessagesender((HWND)HwndSelector::GetSelectedHwnd(), WM_MBUTTONUP, mouseMkFlags | MouseButtonFilter::signature, mousePointLparam);
 		}
 		if ((data.usButtonFlags & RI_MOUSE_RIGHT_BUTTON_DOWN) != 0)
 		{
-			PostMessageW((HWND)HwndSelector::GetSelectedHwnd(), WM_RBUTTONDOWN, mouseMkFlags | MouseButtonFilter::signature, mousePointLparam);
-			if (RawInput::MessageAllWindows)
-				SearchAndSendInput(FakeMouseKeyboard::GetMouseState().x, FakeMouseKeyboard::GetMouseState().y, WM_RBUTTONDOWN, mouseMkFlags | MouseButtonFilter::signature, mousePointLparam);
-			if (SetWindowsHookHook::Messagehooked && SetWindowsHookHook::gameshookcallMessage != nullptr)
-				SetWindowsHookHook::FireFakeGetMessage(WM_RBUTTONDOWN, mouseMkFlags, mousePointLparam);
+			Mousemessagesender((HWND)HwndSelector::GetSelectedHwnd(), WM_RBUTTONDOWN, mouseMkFlags | MouseButtonFilter::signature, mousePointLparam);
 		}
 		if ((data.usButtonFlags & RI_MOUSE_RIGHT_BUTTON_UP) != 0)
 		{
-			PostMessageW((HWND)HwndSelector::GetSelectedHwnd(), WM_RBUTTONUP, mouseMkFlags | MouseButtonFilter::signature, mousePointLparam);
-			if (RawInput::MessageAllWindows)
-				SearchAndSendInput(FakeMouseKeyboard::GetMouseState().x, FakeMouseKeyboard::GetMouseState().y, WM_RBUTTONUP, mouseMkFlags | MouseButtonFilter::signature, mousePointLparam);
-			if (SetWindowsHookHook::Messagehooked && SetWindowsHookHook::gameshookcallMessage != nullptr)
-				SetWindowsHookHook::FireFakeGetMessage(WM_RBUTTONUP, mouseMkFlags, mousePointLparam);
+			Mousemessagesender((HWND)HwndSelector::GetSelectedHwnd(), WM_RBUTTONUP, mouseMkFlags | MouseButtonFilter::signature, mousePointLparam);
 		}
 		if ((data.usButtonFlags & RI_MOUSE_BUTTON_4_DOWN) != 0)
 			PostMessageW((HWND)HwndSelector::GetSelectedHwnd(), WM_XBUTTONDOWN, (mouseMkFlags | MK_XBUTTON1) | (XBUTTON1 << 16) | MouseButtonFilter::signature, mousePointLparam);
@@ -256,11 +266,7 @@ void RawInput::SendInputMessages(const RAWMOUSE& data)
 	// WM_MOUSEMOVE
 	if (rawInputState.sendMouseMoveMessages)
 	{
-		if (RawInput::MessageAllWindows)
-			SearchAndSendInput(FakeMouseKeyboard::GetMouseState().x, FakeMouseKeyboard::GetMouseState().y, WM_MOUSEMOVE, mouseMkFlags | MouseButtonFilter::signature, mousePointLparam);
-		PostMessageW((HWND)HwndSelector::GetSelectedHwnd(), WM_MOUSEMOVE, mouseMkFlags, mousePointLparam);
-		if (SetWindowsHookHook::Messagehooked && SetWindowsHookHook::gameshookcallMessage != nullptr)
-			SetWindowsHookHook::FireFakeGetMessage(WM_MOUSEMOVE, mouseMkFlags, mousePointLparam);
+		Mousemessagesender((HWND)HwndSelector::GetSelectedHwnd(), WM_MOUSEMOVE, mouseMkFlags, mousePointLparam);
 	}
 	FakeCursor::NotifyUpdatedCursorPosition();
 }

@@ -9,6 +9,25 @@ namespace Proto
     int origwidth = 0;
     int origheight = 0;
 
+    const unsigned int InputMsgTranslator::WM_MOUSEMOVEtoP = 0x6000;
+
+    const unsigned int InputMsgTranslator::WM_LBUTTONDOWNtoP = 0x6001;
+    const unsigned int InputMsgTranslator::WM_LBUTTONUPtoP = 0x6002;
+    const unsigned int InputMsgTranslator::WM_LBUTTONDBLCLKtoP = 0x6003;
+    const unsigned int InputMsgTranslator::WM_RBUTTONDOWNtoP = 0x6004;
+    const unsigned int InputMsgTranslator::WM_RBUTTONUPtoP = 0x6005;
+    const unsigned int InputMsgTranslator::WM_RBUTTONDBLCLKtoP = 0x6006;
+    const unsigned int InputMsgTranslator::WM_MBUTTONDOWNtoP = 0x6007;
+        
+    const unsigned int InputMsgTranslator::WM_MBUTTONUPtoP = 0x6008;
+    const unsigned int InputMsgTranslator::WM_MBUTTONDBLCLKtoP = 0x6009;
+    const unsigned int InputMsgTranslator::WM_MOUSELASTtoP = 0x600A;
+    const unsigned int InputMsgTranslator::WM_MOUSEWHEELtoP = 0x600B;
+    const unsigned int InputMsgTranslator::WM_XBUTTONDOWNtoP = 0x600C;
+    const unsigned int InputMsgTranslator::WM_XBUTTONUPtoP = 0x600D;
+    const unsigned int InputMsgTranslator::WM_XBUTTONDBLCLKtoP = 0x600E;
+    const unsigned int InputMsgTranslator::WM_MOUSEHWHEELtoP = 0x600F;
+
     const WPARAM InputMsgTranslator::defaultmove = 0x00060001;
     const WPARAM InputMsgTranslator::primary = 0x00100000;
     const WPARAM InputMsgTranslator::secondary = 0x00200000;

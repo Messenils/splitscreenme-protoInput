@@ -234,6 +234,7 @@ bool Launch()
         if (filterEnabled(MouseWheelFilterID))          EnableMessageFilter(instanceHandle, MouseWheelFilterID);
         if (filterEnabled(MouseButtonFilterID))         EnableMessageFilter(instanceHandle, MouseButtonFilterID);
         if (filterEnabled(KeyboardButtonFilterID))      EnableMessageFilter(instanceHandle, KeyboardButtonFilterID);
+        if (filterEnabled(PointerMessageTranslatorID))      EnableMessageFilter(instanceHandle, PointerMessageTranslatorID);
 
 
         for (const auto msg : currentProfile.blockedMessages)

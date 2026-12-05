@@ -190,4 +190,9 @@ bool MessageFilterHook::IsKeyboardButtonFilterEnabled()
 	return *IsFilterEnabled<KeyboardButtonFilter>();
 }
 
+bool MessageFilterHook::IsPointerTranslateEnabled()
+{
+	return *IsFilterEnabled<PointerMessageTranslator>();
+}
+
 }

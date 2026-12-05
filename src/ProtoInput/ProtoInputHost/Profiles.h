@@ -71,6 +71,7 @@ struct Profile //Profile::hooks::ProtoHookIDs::RenameHandlesHookID
 		{ "Mouse Wheel Filter", true, "Mouse Wheel Filter", ProtoMessageFilterIDs::MouseWheelFilterID },
 		{ "Mouse Button", true, "Mouse Button", ProtoMessageFilterIDs::MouseButtonFilterID },
 		{ "Keyboard Button", true, "Keyboard Button", ProtoMessageFilterIDs::KeyboardButtonFilterID },
+		{ "Pointer Translation", true, "Pointer Translation", ProtoMessageFilterIDs::PointerMessageTranslatorID },
 	};
 
 	bool dinputToXinputRedirection = false;

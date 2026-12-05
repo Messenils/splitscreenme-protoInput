@@ -12,23 +12,14 @@ class MouseMoveFilter : public Proto::MessageFilterBase<ProtoMessageFilterIDs::M
 {
 public:
 	static bool Filter(unsigned int* message, unsigned int* lparam, unsigned int* wparam, intptr_t hwnd)
-	{
-		
-				
+	{	
 		*lparam = MAKELPARAM(FakeMouseKeyboard::GetMouseState().x, FakeMouseKeyboard::GetMouseState().y);
 
-		if (InputMsgTranslator::ScalingEnabled || InputMsgTranslator::PointerMessages)
+		if (InputMsgTranslator::ScalingEnabled)
 		{ 
-			*lparam = InputMsgTranslator::ProcessedLparam(*lparam, (HWND)hwnd, InputMsgTranslator::PointerMessages, InputMsgTranslator::ScalingEnabled);
-			if (InputMsgTranslator::PointerMessages)
-			{
-				*wparam = InputMsgTranslator::updatePointer(false, 0);
-				*message = WM_POINTERUPDATE;
-			}
+			*lparam = InputMsgTranslator::ProcessedLparam(*lparam, (HWND)hwnd, false, InputMsgTranslator::ScalingEnabled);
 		}
-		else {
-			*wparam = FakeMouseKeyboard::GetMouseMkFlags();
-		}
+		*wparam = FakeMouseKeyboard::GetMouseMkFlags();
 		return true; 
 	}
 

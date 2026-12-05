@@ -42,7 +42,8 @@ enum ProtoMessageFilterIDs : unsigned int
 	WindowActivateAppFilterID,
 	MouseWheelFilterID,
 	MouseButtonFilterID,
-	KeyboardButtonFilterID
+	KeyboardButtonFilterID,
+	PointerMessageTranslatorID,
 };
 
 extern "C" __declspec(dllexport) ProtoInstanceHandle RemoteLoadLibraryInjectRuntime(unsigned long pid, const wchar_t* dllFolderPath);

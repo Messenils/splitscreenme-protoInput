@@ -199,6 +199,13 @@
     <ClInclude Include="MessageList.h" />
     <ClInclude Include="Profiles.h" />
     <ClInclude Include="RawInput.h" />
+    <ClInclude Include="resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="ProtoInputHost.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="icon1.ico" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

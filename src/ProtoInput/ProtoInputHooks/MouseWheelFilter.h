@@ -19,18 +19,10 @@ public:
 		if ((*wparam & protoInputSignature) != 0)
 		{
 			*wparam = (*wparam) & (~protoInputSignature);
-			if (InputMsgTranslator::PointerMessages)
-			{ 
-				*message = WM_POINTERWHEEL;
-				int zDelta = GET_WHEEL_DELTA_WPARAM(*wparam);
 
-				if (zDelta == -120)
-					*wparam = 0xFF880001;
-				else *wparam = 0x00780001;
-			}
-			if (InputMsgTranslator::ScalingEnabled || InputMsgTranslator::PointerMessages)
+			if (InputMsgTranslator::ScalingEnabled)
 			{
-				*lparam = InputMsgTranslator::ProcessedLparam(*lparam, (HWND)hwnd, InputMsgTranslator::PointerMessages && !RawInput::rawInputState.sendMouseDblClkMessages, InputMsgTranslator::ScalingEnabled);
+				*lparam = InputMsgTranslator::ProcessedLparam(*lparam, (HWND)hwnd, !RawInput::rawInputState.sendMouseDblClkMessages, InputMsgTranslator::ScalingEnabled);
 			}
 			return true;
 		}
